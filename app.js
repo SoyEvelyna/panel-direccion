@@ -55,7 +55,7 @@ async function cargar() {
       const j = await r.json();
       if (!j.ok) { if (j.error === 'clave') return false; throw new Error(j.error); }
       if (j.datos) D = Object.assign(nuevo(), j.datos);
-      st(j.actualizado ? 'Guardado ' + j.actualizado : 'Listo para cargar');
+      st(j.datos && j.datos.m ? 'Datos al día' : 'Listo para cargar');
       return true;
     } catch (e) { await new Promise(r => setTimeout(r, 1500)); }
   }
