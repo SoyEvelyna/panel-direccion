@@ -5,6 +5,7 @@
  * (Extensiones → Apps Script). Implementar → Aplicación web, "Ejecutar como: yo",
  * "Quién tiene acceso: cualquier persona". La URL /exec va en ENDPOINT, dentro de app.js.
  *
+ * OJO: en el GET el cliente va en "cl": Apps Script reserva el parámetro "c" y responde 400.
  * Hoja "Claves": columnas Cliente | Clave. Una fila por cliente (weber, gulli, noctis).
  *   Las claves NO están en el repo: viven solo en el Sheet y en el link de cada cliente (#k=...).
  * Hoja "Datos": Cliente | Actualizado | JSON. La escribe el script.
@@ -14,8 +15,8 @@
 function doGet(e) {
   const p = e.parameter || {};
   if (p.action !== 'read') return json_({ ok: false, error: 'acción' });
-  if (!claveOk_(p.c, p.k)) return json_({ ok: false, error: 'clave' });
-  const fila = filaDatos_(p.c);
+  if (!claveOk_(p.cl, p.k)) return json_({ ok: false, error: 'clave' });
+  const fila = filaDatos_(p.cl);
   if (!fila) return json_({ ok: true, datos: null });
   return json_({ ok: true, datos: JSON.parse(fila.json || 'null'), actualizado: fila.actualizado });
 }

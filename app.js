@@ -1,7 +1,7 @@
 /* Panel de dirección EvelynA — un panel por cliente.
    ENDPOINT: URL /exec del Apps Script (apps-script/Code.gs). Vacío = modo prueba (solo este navegador).
    La clave de acceso viaja en el link (#k=...), nunca en el repo. */
-const ENDPOINT = '';
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxK60FaJNqngzKdUXRHYL-sBCVF7efisalJ9yL_XmHWlfi7MMqRLVd0q2bhpaAOStOhCg/exec';
 {
 const P = window.PANEL;
 const M = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
@@ -51,7 +51,7 @@ async function cargar() {
   st('Cargando…');
   for (let i = 0; i < 3; i++) {
     try {
-      const r = await fetch(ENDPOINT + '?action=read&c=' + encodeURIComponent(P.slug) + '&k=' + encodeURIComponent(KEY), { cache: 'no-store' });
+      const r = await fetch(ENDPOINT + '?action=read&cl=' + encodeURIComponent(P.slug) + '&k=' + encodeURIComponent(KEY), { cache: 'no-store' });
       const j = await r.json();
       if (!j.ok) { if (j.error === 'clave') return false; throw new Error(j.error); }
       if (j.datos) D = Object.assign(nuevo(), j.datos);
