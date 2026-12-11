@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel de dirección · Clínica Dra. Gulli</title>
+<link rel="icon" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilos.css?v=202612111802">
+<script>window.PANEL={slug:'gulli',cliente:'Clínica Dra. Gulli'};</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="https://soyevelyna.com/" target="_blank" rel="noopener"><img class="logo" src="../img/evelyna-logotipo.svg" alt="EvelynA"></a>
+  <span class="tag">Panel de dirección · <b>Clínica Dra. Gulli</b> · <span class="save" id="save"></span></span>
+</div></header>
+
+<div id="gate" class="gate" hidden>
+  <h1 class="d" style="font-size:34px">Panel de dirección</h1>
+  <p>Este link no tiene la clave de acceso. Pedile a EvelynA el link completo de tu panel.</p>
+</div>
+
+<div id="app" hidden>
+<div class="wrap"><nav role="tablist" id="tabs"></nav></div>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="kicker" id="kick"></div>
+    <h1 class="d" id="h1"></h1>
+    <p id="hp"></p>
+  </div>
+  <div>
+    <div class="big3" id="big3"></div>
+    <div class="note" id="hnote"></div>
+  </div>
+</div></section>
+
+<main>
+<section class="band" data-tab="historia"><div class="wrap">
+  <h2 class="d">Paso 1 · Lo que pasó en 2026</h2>
+  <p class="lead">Cargamos lo que el negocio facturó y cuántos clientes tuvo en 2026. Mes a mes es lo ideal; si no, el total del año alcanza. Todo se guarda solo.</p>
+  <div class="pick" id="mode" role="group" aria-label="Cómo cargar 2026">
+    <button data-m="mes">Mes a mes</button><button data-m="anio">Total del año</button>
+  </div>
+  <div class="scroll"><table id="t26"></table></div>
+  <p class="note">Facturación en millones de pesos (por ejemplo, 32,5). Conversión = clientes nuevos ÷ consultas, la calcula el panel. Clientes fidelizados = clientes que ya tenían y volvieron a comprar en ese mes.</p>
+</div></section>
+
+<section class="band" data-tab="proyeccion" hidden><div class="wrap">
+  <h2 class="d">Paso 2 · Proyectar 2027</h2>
+  <p class="lead">La facturación de 2027 no se inventa: sale de cuántos clientes va a tener el negocio y a qué precio. Elegí un escenario y ajustalo.</p>
+  <div class="pick" id="scen" role="group" aria-label="Escenario"></div>
+  <div class="grid2">
+    <div class="ctrl">
+      <label for="gN">Crecimiento de clientes nuevos
+        <span class="row"><input type="range" id="gN" min="-20" max="80" step="5"><output id="oN"></output></span></label>
+      <label for="gR">Crecimiento de clientes fidelizados
+        <span class="row"><input type="range" id="gR" min="-20" max="60" step="5"><output id="oR"></output></span></label>
+      <label for="pr">Aumento de precios previsto para 2027
+        <span class="row"><input type="range" id="pr" min="0" max="100" step="5"><output id="oP"></output></span></label>
+      <label for="cv">Conversión a apuntar: de cada 100 consultas, cuántas se vuelven clientes nuevos
+        <span class="row"><input type="range" id="cv" min="5" max="50" step="1"><output id="oC"></output></span></label>
+    </div>
+    <div>
+      <div class="res" id="res"></div>
+      <div class="chain" id="chain"></div>
+    </div>
+  </div>
+  <h2 class="d" style="margin-top:34px">Paso 3 · Cada trimestre, su parte</h2>
+  <p class="lead" id="qLead"></p>
+  <div class="qs" id="qs"></div>
+</div></section>
+
+<section class="band" data-tab="seguimiento" hidden><div class="wrap">
+  <h2 class="d" id="segT">Cómo vamos en 2027</h2>
+  <p class="lead">Cada mes se cargan 4 números. La línea roja marca lo que tendríamos que llevar a esta altura del año: si la barra queda atrás de la línea, esa métrica está floja.</p>
+  <div class="grid2">
+    <div class="bars" id="bars"></div>
+    <div>
+      <div class="scroll"><table id="t27"></table></div>
+      <p class="note">Facturación en millones de pesos.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" data-tab="palanca" hidden><div class="wrap">
+  <h2 class="d">La palanca de cada trimestre</h2>
+  <p class="lead">Cada trimestre elegimos la métrica más floja. Esa palanca pasa al tablero de trabajo del equipo como una prioridad con número; las otras prioridades se siguen midiendo por tareas.</p>
+  <div class="qs" id="levs"></div>
+</div></section>
+</main>
+<footer><div class="wrap">Panel de dirección de Clínica Dra. Gulli · EvelynA. Los datos se guardan en un Sheet privado de EvelynA, aparte del tablero del equipo.</div></footer>
+</div>
+<script src="../app.js?v=202612111802"></script>
+</body>
+</html>
